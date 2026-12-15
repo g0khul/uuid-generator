@@ -72,7 +72,8 @@ src/
     github.tsx     GitHub link with the star count
     theme.tsx      light/dark toggle
     globals.css    colours, themes, the ticket
-    robots.ts, sitemap.ts, icon.svg
+    robots.ts, sitemap.ts
+    icon.svg, favicon.ico, apple-icon.png
   lib/
     uuid.ts        versions, generation and formatting
     site.ts        domain, title, description and repo

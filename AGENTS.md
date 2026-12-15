@@ -20,7 +20,8 @@ src/app/generator.tsx  the tool: versions, count, format, the ticket, copy/downl
 src/app/theme.tsx      light/dark toggle
 src/app/github.tsx     GitHub link with live star count
 src/app/globals.css    colour tokens, theme override, ticket styles
-src/app/robots.ts, sitemap.ts, icon.svg
+src/app/robots.ts, sitemap.ts
+src/app/icon.svg, favicon.ico, apple-icon.png   tab icon, legacy favicon, iOS home-screen icon (same design)
 src/lib/uuid.ts        versions, generation, formatting, version-digit lookup
 src/lib/site.ts        domain, title, description, GitHub repo (the only place each is set)
 src/types/gokhul-badge.d.ts
