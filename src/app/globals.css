@@ -1,26 +1,48 @@
 @import "tailwindcss";
 
+/* a take-a-number machine: grey counter, paper tickets, dispenser red */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light dark;
+  --counter: light-dark(#e8eaed, #131519);
+  --paper: light-dark(#ffffff, #1e2127);
+  --ink: light-dark(#16181b, #eceef1);
+  --faint: light-dark(#666c76, #8f959f);
+  --rule: light-dark(#d2d6dc, #2f333b);
+  --red: light-dark(#d1242a, #ff6b5d);
+  --red-soft: light-dark(#fde5e3, #3b201f);
 }
+/* the toggle's choice beats the system setting */
+:root[data-theme=light] { color-scheme: light }
+:root[data-theme=dark] { color-scheme: dark }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-counter: var(--counter); --color-paper: var(--paper); --color-ink: var(--ink);
+  --color-faint: var(--faint); --color-rule: var(--rule); --color-red: var(--red); --color-red-soft: var(--red-soft);
+  --font-sans: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-martian), ui-monospace, Menlo, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
+html { background: var(--counter); color: var(--ink); -webkit-tap-highlight-color: transparent; -webkit-font-smoothing: antialiased }
+::selection { background: var(--red-soft); color: var(--ink) }
+:focus-visible { outline: 2px solid var(--red); outline-offset: 2px }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* the ticket: paper with two notches where the perforation runs, above the action strip */
+.ticket {
+  --strip: 60px; --notch: 9px;
+  container-type: inline-size;
+  background: var(--paper);
+  border-radius: 10px;
+  mask:
+    radial-gradient(circle var(--notch) at 0 calc(100% - var(--strip)), #0000 97%, #000) left / 51% 100% no-repeat,
+    radial-gradient(circle var(--notch) at 100% calc(100% - var(--strip)), #0000 97%, #000) right / 51% 100% no-repeat;
 }
+.ticket .strip { height: var(--strip); border-top: 2px dashed var(--rule); margin: 0 calc(var(--notch) + 6px); padding: 0 }
+/* one UUID, one line, any width: sized from its length (--len) and Martian Mono's measured advance per width */
+.ticket .big { --pad: 16px; --em: .58; font-stretch: 75%; letter-spacing: -0.02em; padding-inline: var(--pad);
+  font-size: clamp(11px, calc((100cqw - 2 * var(--pad)) / (var(--len) * var(--em) + .8)), 30px) }
+@container (min-width: 480px) { .ticket .big { --pad: 24px; --em: .63; font-stretch: 87.5% } }
+
+/* a new ticket rolls out of the machine */
+@keyframes print { from { clip-path: inset(0 0 100% 0); transform: translateY(-6px) } }
+.print { animation: print .28s cubic-bezier(.2, .8, .2, 1) }
+@media (prefers-reduced-motion: reduce) { .print { animation: none } * { transition: none !important } }
